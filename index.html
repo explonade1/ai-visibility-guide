@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF8;
+  --bg-alt: #F0EFEC;
+  --bg-card: #FFFFFF;
+  --text: #1A1D23;
+  --text-secondary: #5A5D66;
+  --text-muted: #8A8D96;
+  --accent: #f2b84b;
+  --accent-light: #fdf6e8;
+  --accent-dark: #d9a23c;
+  --navy: #123b5d;
+  --navy-light: #1a4f7a;
+  --border: rgba(26,29,35,0.08);
+  --border-strong: rgba(26,29,35,0.15);
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius: 10px;
+  --radius-lg: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1220; --bg-alt: #122035; --bg-card: #152640;
+    --text: #E8E9EC; --text-secondary: #A0A3AC; --text-muted: #6B6E78;
+    --accent: #f2b84b; --accent-light: #2a2415; --accent-dark: #f5c86e;
+    --navy: #E8E9EC; --navy-light: #C8CAD0;
+    --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.15);
+    color-scheme: dark;
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; }
+.nav { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); padding: 0 24px; backdrop-filter: blur(12px); }
+.nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo svg { width: 28px; height: 28px; flex-shrink: 0; }
+.nav-logo-text { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: 0.1em; color: var(--navy); text-transform: uppercase; }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+@media (max-width: 600px) { .nav-links { display: none; } }
+.hero { max-width: 760px; margin: 0 auto; padding: 80px 24px 60px; text-align: center; }
+.hero-badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); background: var(--accent-light); border: 1px solid var(--accent); padding: 6px 16px; border-radius: 20px; margin-bottom: 24px; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 44px); font-weight: 700; line-height: 1.2; color: var(--navy); margin-bottom: 20px; text-wrap: balance; }
+.hero p { font-size: 18px; color: var(--text-secondary); max-width: 580px; margin: 0 auto 32px; line-height: 1.6; }
+.hero-meta { font-size: 13px; color: var(--text-muted); }
+.content { max-width: 720px; margin: 0 auto; padding: 0 24px 80px; }
+.section { margin-bottom: 64px; }
+.section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.section h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1.3; color: var(--navy); margin-bottom: 16px; }
+.section h3 { font-family: var(--font-body); font-size: 18px; font-weight: 600; color: var(--navy); margin: 32px 0 12px; }
+.section p { margin-bottom: 16px; color: var(--text-secondary); }
+.section p strong { color: var(--text); font-weight: 500; }
+.section ul, .section ol { margin: 0 0 16px 20px; color: var(--text-secondary); }
+.section li { margin-bottom: 8px; }
+.section li strong { color: var(--text); font-weight: 500; }
+.callout { background: var(--bg-alt); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin: 24px 0; }
+.callout p { margin-bottom: 0; font-style: italic; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; margin: 24px 0; }
+.card h4 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.card p { font-size: 15px; }
+.page-type-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 24px 0; }
+.page-type-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; transition: border-color 0.2s; }
+.page-type-card:hover { border-color: var(--accent); }
+.page-type-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-light); color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+.page-type-card h4 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.page-type-card .when { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+.page-type-card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 0; }
+.intent-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.intent-table th { text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); padding: 10px 12px; border-bottom: 2px solid var(--border-strong); }
+.intent-table td { padding: 12px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+.intent-table td:first-child { font-weight: 500; color: var(--text); white-space: nowrap; }
+.checklist { list-style: none; margin: 24px 0; padding: 0; }
+.checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--text-secondary); }
+.checklist li:last-child { border-bottom: none; }
+.check-icon { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center; }
+.check-icon::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+.priority-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.priority-table th { text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); padding: 10px 12px; border-bottom: 2px solid var(--border-strong); }
+.priority-table td { padding: 12px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; padding: 3px 10px; border-radius: 12px; }
+.badge-critical { background: #FED7D7; color: #9B2C2C; }
+.badge-high { background: #FEEBC8; color: #975A16; }
+.badge-medium { background: #fdf6e8; color: #8a6d1b; }
+.badge-lower { background: var(--bg-alt); color: var(--text-muted); }
+.week-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 24px 0; }
+.week-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.week-card .week-num { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.week-card h4 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.week-card p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+.field-grid { display: grid; gap: 8px; margin: 24px 0; }
+.field-row { display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.field-row:last-child { border-bottom: none; }
+.field-label { font-weight: 500; color: var(--text); }
+.field-desc { color: var(--text-secondary); }
+@media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
+.cta-section { background: #123b5d; border-radius: var(--radius-lg); padding: 48px 40px; margin: 64px 0; text-align: center; }
+.cta-section h2 { font-family: var(--font-display); font-size: 26px; color: #fff; margin-bottom: 12px; }
+.cta-section p { font-size: 16px; color: rgba(255,255,255,0.7); max-width: 480px; margin: 0 auto 28px; }
+.cta-btn { display: inline-block; padding: 14px 32px; background: #f2b84b; color: #123b5d; font-family: var(--font-body); font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 8px; transition: background 0.2s; }
+.cta-btn:hover { background: var(--accent-dark); }
+.sources { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+.sources h3 { font-size: 14px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; }
+.sources ol { list-style: decimal; margin-left: 20px; font-size: 13px; color: var(--text-muted); }
+.sources li { margin-bottom: 6px; }
+.sources a { color: var(--navy); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.footer { max-width: 720px; margin: 0 auto; padding: 0 24px 48px; text-align: center; font-size: 13px; color: var(--text-muted); }
+.footer a { color: var(--navy); text-decoration: none; }
+.divider { width: 48px; height: 3px; border-radius: 2px; background: #f2b84b; margin: 48px 0; opacity: 0.7; }
+details { margin: 16px 0; }
+details summary { cursor: pointer; font-weight: 500; color: var(--text); padding: 12px 0; list-style: none; display: flex; align-items: center; gap: 8px; }
+details summary::before { content: '\2192'; color: var(--accent); font-size: 14px; transition: transform 0.2s; }
+details[open] summary::before { transform: rotate(90deg); }
+details .detail-content { padding: 0 0 12px 24px; font-size: 15px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a href="https://seenmetric.com" class="nav-logo"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M56.04,20.58 Q54.03,12.03 60.24,18.24 L81.76,39.76 Q87.97,45.97 79.42,43.96 L62,39.86 Q60.49,39.51 60.14,38 L56.04,20.58Z" fill="#f2b84b"/><path d="M85.14,51.47 Q89.51,52.49 86.33,55.67 L59.07,82.93 Q53.62,88.38 54.84,80.77 L60.03,48.31 Q60.45,45.66 63.07,46.27 L85.14,51.47Z" fill="#123b5d"/><path d="M48.15,84.55 Q47.38,89.38 43.92,85.92 L14.08,56.08 Q10.62,52.62 15.45,51.85 L50.97,46.16 Q54.38,45.62 53.84,49.03 L48.15,84.55Z" fill="#123b5d"/><path d="M19.23,45.16 Q11.62,46.38 17.07,40.93 L44.33,13.67 Q47.51,10.49 48.53,14.86 L53.73,36.93 Q54.34,39.55 51.69,39.97 L19.23,45.16Z" fill="#123b5d"/></svg><span class="nav-logo-text">Seenmetric</span></a>
+<ul class="nav-links"><li><a href="#audit">Audit</a></li><li><a href="#pages">Page types</a></li><li><a href="#editorial">Editorial</a></li><li><a href="#measure">Measure</a></li><li><a href="#plan">Plan</a></li></ul>
+</div></nav>
+<header class="hero">
+<div class="hero-badge">Practical playbook</div>
+<h1>Pages AI Search Can Find, Understand and Cite</h1>
+<p>A step-by-step guide for business websites that want to appear in AI answers from ChatGPT, Google AI Overviews, Copilot, Perplexity and Claude.</p>
+<div class="hero-meta">By Seenmetric &middot; December 2026</div>
+</header>
+<main class="content">
+<div class="section">
+<p>If customers ask AI tools for recommendations in your category, your website needs to give those tools accurate information they can find and understand. This guide shows how to check your current visibility and improve the pages that answer real buying questions.</p>
+<p>We cover five useful page patterns. You may need only some of them. Start with the questions your customers actually ask and the information your site can support.</p>
+<div class="callout"><p>Treat every proposed improvement as a test with a baseline, a change, a date and a follow-up observation. There is no guaranteed citation formula.</p></div>
+<p>Google says its AI search features build on core Search systems and that ordinary SEO, unique content and a clear technical structure matter. OpenAI says ChatGPT search may rewrite a question into targeted searches, and that OAI-SearchBot access helps content appear in ChatGPT search. Bing's AI Performance report shows citations and grounding-query phrases but its figures are sampled. <sup>[1-4]</sup></p>
+</div>
+<div class="divider"></div>
+<div class="section" id="audit"><div class="section-label">Part 1</div>
+<h2>Audit the foundation before creating pages</h2>
+<p>Publishing five new pages will not help if search systems cannot reach, index or understand them. Begin with a short technical audit.</p>
+<h3>Check access and indexability</h3>
+<ul class="checklist">
+<li><span class="check-icon"></span>Pages return a successful HTTP response without login walls, consent barriers or broken redirects</li>
+<li><span class="check-icon"></span>Canonical URLs point to the preferred version; duplicates are consistent</li>
+<li><span class="check-icon"></span>Robots rules do not unintentionally block relevant crawlers</li>
+<li><span class="check-icon"></span>Pages are linked from crawlable pages and included in XML sitemaps</li>
+<li><span class="check-icon"></span>Google Search Console and Bing Webmaster Tools show expected indexing status</li>
+<li><span class="check-icon"></span>Main facts and prices are present in the initial HTML, not only after JavaScript <sup>[5]</sup></li>
+<li><span class="check-icon"></span>Mobile visitors can read and use every page without layout or interaction problems</li>
+</ul>
+<h3>AI crawler access</h3>
+<p>Inspect OAI-SearchBot access specifically. OpenAI distinguishes the search crawler from GPTBot (model training) and ChatGPT-User (user-initiated fetches). One bot appearing in logs does not prove a page was selected as a citation. <sup>[2]</sup></p>
+<div class="card"><h4>Crawlers to check in robots.txt</h4>
+<p><strong>Search crawlers</strong> (allow for visibility): OAI-SearchBot, Bingbot, Googlebot, ChatGPT-User</p>
+<p><strong>Training crawlers</strong> (business decision): GPTBot, Google-Extended, ClaudeBot, PerplexityBot</p></div>
+<h3>Establish a source of truth</h3>
+<p>Create a fact inventory before writing. Record the exact business name, product names, service areas, target customers, categories, features, limitations, public prices, currency, billing period, trial terms, contact details and last review date. Attach a source for every claim.</p>
+<p><strong>Resolve contradictions</strong> among the homepage, pricing page, directory profiles, business listings, social profiles and help center. An answer tool can encounter any of them.</p>
+<h3>Map the questions people ask</h3>
+<p>Collect questions from customer calls, search queries, support tickets, reviews, competitor comparisons and manual AI answer checks. Group them by intent:</p>
+<table class="intent-table"><thead><tr><th>Intent</th><th>Example</th><th>Best page type</th></tr></thead>
+<tbody>
+<tr><td>Discovery</td><td>Best AI visibility audit services for small businesses?</td><td>Comparison guide</td></tr>
+<tr><td>Comparison</td><td>What are alternatives to [competitor]?</td><td>Alternatives page</td></tr>
+<tr><td>Verification</td><td>What does [brand] cost?</td><td>Fact sheet + pricing</td></tr>
+<tr><td>Task</td><td>How do I connect [tool] to [platform]?</td><td>Help article</td></tr>
+<tr><td>Local</td><td>Who provides [service] in [area]?</td><td>Service + local pages</td></tr>
+</tbody></table>
+<p>Use the exact words customers use. Do not create a separate page for every minor wording variation. Google specifically warns against scaled pages made mainly to manipulate search or AI responses. <sup>[1]</sup></p>
+</div>
+<div class="divider"></div>
+<div class="section" id="pages"><div class="section-label">Part 2</div>
+<h2>Build the five page types</h2>
+<p>Each format serves a different buyer question. You may need only some of them. Start with what your customers actually ask.</p>
+<div class="page-type-grid">
+<div class="page-type-card"><div class="page-type-num">1</div><h4>Best-of / comparison guide</h4><div class="when">When buyers compare a defined set of options</div><p>Answer the selection question with visible methodology, consistent fields and a buyer decision guide. Disclose commercial relationships. Do not call something "best" without criteria. <sup>[3, 6]</sup></p>
+<details><summary>Recommended structure</summary><div class="detail-content"><ol><li>Descriptive H1 with subject, audience, year only if useful</li><li>Brief answer near the top</li><li>Visible methodology: criteria, date, sources, testing, exclusions</li><li>Comparison table with consistent fields</li><li>Detailed section per option with same field order</li><li>Buyer decision guide including when your product is not the best fit</li><li>Sources and real update history</li></ol></div></details></div>
+<div class="page-type-card"><div class="page-type-num">2</div><h4>Alternatives / competitor comparison</h4><div class="when">When customers ask how you compare with a named competitor</div><p>A real decision aid, not a disguised attack. Compare the same facts in both columns: scope, price, features, support, limitations and ideal customer. Include when your offer is not a fit.</p>
+<details><summary>Third-party coverage workflow</summary><div class="detail-content"><p>Note which independent pages are cited for buyer questions. Check if they contain accurate info about your brand. Contact editors with short, evidence-backed corrections. Do not offer undisclosed incentives or demand placement.</p></div></details></div>
+<div class="page-type-card"><div class="page-type-num">3</div><h4>Company / product fact sheet</h4><div class="when">When facts are scattered, hidden or often described incorrectly</div><p>A compact, maintained reference with one-sentence description, official names, plain-language categories, prices with currency and terms, integrations, locations, and a "last verified" date.</p>
+<details><summary>Example fact block</summary><div class="detail-content"><p>"[Company] provides [service] for [audience] in [market]. The service includes [specific checks]. The current price is [amount, currency and terms], with [important limitation]."</p><p>Replace every bracket with a verified fact. If pricing depends on scope, say how to get a quote.</p></div></details></div>
+<div class="page-type-card"><div class="page-type-num">4</div><h4>Official category / service page</h4><div class="when">When the homepage doesn't plainly state what the business offers</div><p>State the category, audience and offer in the company's own words. Opening sentence: "[Brand] provides [category] for [audience] in [market], helping them [specific outcome]." Include evidence, pricing and FAQs.</p>
+<details><summary>Discoverability</summary><div class="detail-content"><p>Link from navigation or a relevant hub. Include the canonical URL in the sitemap. Use IndexNow for timely discovery when applicable. IndexNow notifies participating engines but does not ensure indexing or citation. <sup>[7]</sup></p></div></details></div>
+<div class="page-type-card"><div class="page-type-num">5</div><h4>Help article</h4><div class="when">When customers ask repeatable how / why / where questions</div><p>A unique title written as the customer's task, a two-sentence answer at the top, numbered steps in order, screenshots, common errors with fixes, and a last-reviewed date.</p>
+<details><summary>Technical requirements</summary><div class="detail-content"><p>Each article gets its own URL, title element and H1. Help-center sitemap submitted. Articles linked from product pages. Subdomain help centers need their own discoverability check. Avoid publishing dozens of near-identical question variants.</p></div></details></div>
+</div></div>
+<div class="divider"></div>
+<div class="section" id="editorial"><div class="section-label">Part 3</div>
+<h2>Write pages that deserve to be cited</h2>
+<p>The five formats are containers. Their substance determines whether they help anyone.</p>
+<ul>
+<li><strong>Answer the main question early</strong>, then provide enough detail to justify the answer</li>
+<li><strong>Name the entity clearly</strong>: brand, product, service, location, audience and category</li>
+<li><strong>Keep claims close to evidence</strong>, source links and important qualifications</li>
+<li><strong>Show original experience</strong>: a real method, checked examples, data, documented cases. Say when evidence is limited.</li>
+<li><strong>Use comparable fields in tables</strong>. Do not hide a competitor's stronger feature.</li>
+<li><strong>State dates in context</strong>. "Updated 2026" should reflect an actual review, not an automatic title change.</li>
+<li><strong>Keep pages readable on mobile</strong>. Avoid tiny text in images as the sole source of facts.</li>
+<li><strong>Use internal links</strong> that help visitors move from overview to details and from help articles to the relevant service.</li>
+<li><strong>Add structured data</strong> for supported search features when it accurately reflects visible content. Do not expect special AI ranking from it. <sup>[1]</sup></li>
+</ul></div>
+<div class="divider"></div>
+<div class="section" id="measure"><div class="section-label">Part 4</div>
+<h2>Measure AI visibility without pretending it is a fixed ranking</h2>
+<h3>Build a stable query set</h3>
+<p>Choose questions from real customer language. Test 20 questions across four answer tools, then repeat the same set after making changes. The number matters less than a relevant, consistent set.</p>
+<div class="card"><h4>Query types to include</h4>
+<div class="field-grid">
+<div class="field-row"><span class="field-label">Category</span><span class="field-desc">"Who provides [service] for [audience]?"</span></div>
+<div class="field-row"><span class="field-label">Best option</span><span class="field-desc">"What are the best [category] for [need]?"</span></div>
+<div class="field-row"><span class="field-label">Comparison</span><span class="field-desc">"[Brand] vs [competitor] for [task]?"</span></div>
+<div class="field-row"><span class="field-label">Alternative</span><span class="field-desc">"What are alternatives to [competitor]?"</span></div>
+<div class="field-row"><span class="field-label">Brand facts</span><span class="field-desc">"What does [brand] do and what does it cost?"</span></div>
+<div class="field-row"><span class="field-label">Task</span><span class="field-desc">"How do I [specific task]?"</span></div>
+<div class="field-row"><span class="field-label">Local</span><span class="field-desc">"Who offers [service] in [area]?"</span></div>
+</div></div>
+<h3>Capture metadata for every check</h3>
+<p>Record the exact wording, platform and model, market and language, date, account state, personalization setting, and whether web search was used. For public checks, use a logged-out session to reduce history effects.</p>
+<p><strong>Never claim a single answer is a stable rank.</strong></p>
+<h3>Record separate outcomes</h3>
+<div class="field-grid">
+<div class="field-row"><span class="field-label">Brand mention</span><span class="field-desc">Named, not named, or negative context only</span></div>
+<div class="field-row"><span class="field-label">Recommendation</span><span class="field-desc">Was the brand recommended for the buyer's need?</span></div>
+<div class="field-row"><span class="field-label">Placement</span><span class="field-desc">Where in the answer, if order is meaningful</span></div>
+<div class="field-row"><span class="field-label">Citation</span><span class="field-desc">Was the site linked? Record the exact URL</span></div>
+<div class="field-row"><span class="field-label">Competitors</span><span class="field-desc">Which businesses were recommended instead</span></div>
+<div class="field-row"><span class="field-label">Accuracy</span><span class="field-desc">Were price, scope, location correct?</span></div>
+<div class="field-row"><span class="field-label">Evidence</span><span class="field-desc">Screenshot, answer text, timestamp and links</span></div>
+</div>
+<div class="callout"><p>Do not equate a crawler visit, a cited page, a named brand and a sales lead. They are different observations.</p></div>
+<h3>Use platform data correctly</h3>
+<ul>
+<li><strong>Bing AI Performance:</strong> Cited pages, citation trends, grounding-query phrases. Sampled, aggregated data &mdash; not a full log. <sup>[4]</sup></li>
+<li><strong>Google Search Console:</strong> Generative AI reporting where available. Check current definitions before comparing periods. <sup>[1]</sup></li>
+<li><strong>Site analytics and logs:</strong> Referral traffic and crawler activity. A 200 response shows a fetch, not a recommendation. <sup>[2, 8]</sup></li>
+<li><strong>Direct answer checks:</strong> Compare fixed prompts before and after a change. One result changing once is a lead for investigation, not proof of causation.</li>
+</ul></div>
+<div class="divider"></div>
+<div class="section" id="plan"><div class="section-label">Part 5</div>
+<h2>Prioritize and plan the work</h2>
+<table class="priority-table"><thead><tr><th>Priority</th><th>Condition</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><span class="badge badge-critical">Critical</span></td><td>Pages blocked, unindexed, contradictory or missing core facts</td><td>Fix access, canonical, rendering, indexing, factual errors</td></tr>
+<tr><td><span class="badge badge-high">High</span></td><td>Buyer question the site does not answer clearly</td><td>Improve category, service, pricing, fact pages</td></tr>
+<tr><td><span class="badge badge-high">High</span></td><td>Cited source states wrong price or scope</td><td>Correct source page, seek editorial correction</td></tr>
+<tr><td><span class="badge badge-medium">Medium</span></td><td>Comparison intent with real evidence to publish</td><td>Build fair comparison or alternatives page</td></tr>
+<tr><td><span class="badge badge-medium">Medium</span></td><td>Task questions generate support load</td><td>Write distinct help articles</td></tr>
+<tr><td><span class="badge badge-lower">Lower</span></td><td>No demonstrated audience or evidence</td><td>Hold until demand is clear</td></tr>
+</tbody></table>
+<h3>A four-week implementation sequence</h3>
+<div class="week-grid">
+<div class="week-card"><div class="week-num">Week 1</div><h4>Diagnose</h4><p>Technical checks, verify facts, choose query set, capture baseline answers</p></div>
+<div class="week-card"><div class="week-num">Week 2</div><h4>Fix official source</h4><p>Repair blockers, improve category page, pricing, fact sheet</p></div>
+<div class="week-card"><div class="week-num">Week 3</div><h4>Answer buyer questions</h4><p>Comparison guide, competitor page, task help articles</p></div>
+<div class="week-card"><div class="week-num">Week 4</div><h4>Observe and refine</h4><p>Check indexing, compare with baseline, revise and schedule reviews</p></div>
+</div>
+<p>The sequence is a workflow, not a promise that search engines will index or cite changes in four weeks.</p>
+</div>
+<div class="cta-section">
+<h2>Want to know where your business stands?</h2>
+<p>The difficult part is connecting the findings: a technical issue may keep a strong page out of search, while a perfectly accessible page may leave the buyer's question unanswered.</p>
+<a href="https://seenmetric.com" class="cta-btn">Request an audit</a>
+</div>
+<div class="section">
+<p>A <strong>Seenmetric SEO + AI Search Visibility Audit</strong> brings the technical foundation, customer questions and competitive landscape together into one prioritized plan. The report shows when your brand appears, which competitors appear instead, which sources are cited, where the gaps are and what to fix first.</p>
+<p>If you want help acting on the findings, Seenmetric can also help implement the priority changes, from page structure and content to technical fixes.</p>
+</div>
+<div class="sources"><h3>Sources</h3>
+<ol>
+<li>Google, <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Guide to Optimizing for Generative AI Features</a></li>
+<li>OpenAI, <a href="https://developers.openai.com/api/docs/bots">Overview of OpenAI Crawlers</a></li>
+<li>OpenAI, <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt">Searching the web with ChatGPT</a></li>
+<li>Microsoft, <a href="https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c">Bing AI Performance</a></li>
+<li>Google, <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">JavaScript SEO basics</a></li>
+<li>Google, <a href="https://developers.google.com/search/docs/appearance/title-link">Influencing title links</a></li>
+<li>Bing, <a href="https://www.bing.com/indexnow/getstarted">IndexNow</a></li>
+<li>OpenAI, <a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq">Publishers and Developers FAQ</a></li>
+</ol>
+<p style="margin-top: 16px; font-size: 13px; color: var(--text-muted);">Product controls and reports can change. Check the current official documentation before applying a platform-specific step.</p>
+</div>
+</main>
+<footer class="footer"><p>&copy; 2026 <a href="https://seenmetric.com">Seenmetric</a>. All rights reserved.</p></footer>
+</body>
+</html>
